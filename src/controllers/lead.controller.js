@@ -25,7 +25,7 @@ const LeadController = {
   async syncLeadManually(req, res, next) {
     try {
       const { telegramId } = req.body;
-      
+
       const user = await DBService.findUserById(telegramId);
       if (!user) {
         return res.status(404).json({
@@ -44,7 +44,7 @@ const LeadController = {
       // Check if lead already exists in CRM
       logger.info('Admin manually triggered sync for user %s', telegramId);
       const existingLead = await PerfexService.findLeadByPhone(user.phone);
-      
+
       if (existingLead) {
         return res.status(409).json({
           success: false,
@@ -87,12 +87,12 @@ const LeadController = {
   async checkPerfexHealth(req, res, next) {
     try {
       const isHealthy = await PerfexService.testConnection();
-      
+
       res.json({
         success: true,
         status: isHealthy ? 'healthy' : 'unhealthy',
-        message: isHealthy 
-          ? 'Successfully connected to Perfex CRM REST API' 
+        message: isHealthy
+          ? 'Successfully connected to Perfex CRM REST API'
           : 'Could not connect to Perfex CRM REST API. Please check your credentials and network connection.'
       });
     } catch (error) {
